@@ -1,0 +1,28 @@
+config {
+  type: "table",
+  schema: require("../includes/config").stage_dataset,
+  name: "sales_enriched"
+}
+
+js {
+  const {
+    raw_dataset
+  } = require("../includes/config");
+}
+
+SELECT
+    s.Market,
+    s.DealerCode,
+    d.DealerName,
+    s.MLI,
+    m.Basket,
+    m.PCT,
+    m.MPL_Code,
+    s.Month,
+    s.Qty,
+    s.Revenue
+FROM ${ref("sales_stage")} s
+LEFT JOIN ${ref("dealer_stage")} d
+    ON s.DealerCode = d.DealerCode
+LEFT JOIN ${ref("mapping_stage")} m
+    ON s.MLI = m.MLI
