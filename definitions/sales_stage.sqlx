@@ -1,0 +1,20 @@
+config {
+  type: "table",
+  schema: require("../includes/config").stage_dataset,
+  name: "sales_stage"
+}
+
+js {
+  const {
+    raw_dataset
+  } = require("../includes/config");
+}
+
+SELECT
+    UPPER(Market) AS Market,
+    TRIM(DealerCode) AS DealerCode,
+    CAST(Month AS INT64) AS Month,
+    CAST(Qty AS INT64) AS Qty,
+    CAST(Revenue AS NUMERIC) AS Revenue,
+    CAST(MLI AS STRING) AS MLI
+FROM `${raw_dataset}.sales_data`

@@ -1,0 +1,17 @@
+config {
+  type: "table",
+  schema: require("../includes/config").stage_dataset,
+  name: "dealer_stage"
+}
+
+js {
+  const {
+    raw_dataset
+  } = require("../includes/config");
+}
+
+SELECT
+    UPPER(Market) AS Market,
+    TRIM(DealerCode) AS DealerCode,
+    TRIM(DealerName) AS DealerName
+FROM `${raw_dataset}.dealer_master`
