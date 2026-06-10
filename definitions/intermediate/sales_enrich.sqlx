@@ -1,13 +1,7 @@
 config {
   type: "table",
-  schema: require("../includes/config").stage_dataset,
+  schema: require("../../includes/config").stage_dataset,
   name: "sales_enriched"
-}
-
-js {
-  const {
-    raw_dataset
-  } = require("../includes/config");
 }
 
 SELECT

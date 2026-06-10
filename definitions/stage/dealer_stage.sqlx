@@ -1,13 +1,13 @@
 config {
   type: "table",
-  schema: require("../includes/config").stage_dataset,
+  schema: require("../../includes/config").stage_dataset,
   name: "dealer_stage"
 }
 
 js {
   const {
     raw_dataset
-  } = require("../includes/config");
+  } = require("../../includes/config");
 }
 
 SELECT

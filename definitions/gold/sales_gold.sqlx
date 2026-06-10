@@ -1,6 +1,6 @@
 config {
   type: "table",
-  schema: require("../includes/config").gold_dataset,
+  schema: require("../../includes/config").gold_dataset,
   name: "sales_gold",
   assertions: {
     nonNull: ["Market", "Basket"],
