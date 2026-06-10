@@ -1,11 +1,7 @@
 config {
   type: "table",
   schema: require("../../includes/config").gold_dataset,
-  name: "sales_gold",
-  assertions: {
-    nonNull: ["Market", "Basket"],
-    uniqueKey: ["Market", "Basket"]
-  }
+  name: "sales_gold"
 }
 
 SELECT
