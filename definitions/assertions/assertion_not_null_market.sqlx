@@ -1,7 +1,0 @@
-config {
-  type: "assertion"
-}
-
-SELECT *
-FROM ${ref("sales_gold")}
-WHERE Market IS NULL

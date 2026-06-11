@@ -10,9 +10,9 @@ js {
   } = require("../../includes/config");
 }
 
-SELECT
-    CAST(MLI AS STRING) AS MLI,
-    TRIM(Basket) AS Basket,
-    TRIM(PCT) AS PCT,
-    TRIM(MPL_Code) AS MPL_Code
+SELECT DISTINCT
+    TRIM(model) AS model,
+    TRIM(mli_code) AS mli_code,
+    TRIM(segment) AS segment
 FROM `${raw_dataset}.mli_mapping`
+WHERE model IS NOT NULL
